@@ -1,108 +1,146 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#8e2948">
 <title>For Sunshine ☀️</title>
 <style>
 :root{--wine:#7b203d;--rose:#c64d70;--pink:#ffe5ec;--cream:#fff9f6;--ink:#512337}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 5%,#fff 0,#fff2f5 32%,#f9dce5 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:23px 23px}
-main{max-width:760px;margin:auto;padding:24px 16px 70px;position:relative}
-.hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 22px}
-.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial;color:#a54b66}
-h1{font-size:clamp(48px,12vw,82px);line-height:.95;margin:18px 0;color:var(--wine);font-weight:normal}
-h2{font-size:clamp(27px,6vw,38px);font-weight:normal;color:var(--wine);margin:0 0 12px}
-p{line-height:1.75;font-size:17px}.sub{font:14px Arial;line-height:1.7;color:#86566a;max-width:470px}
-button,.btn{border:0;border-radius:999px;padding:14px 22px;background:var(--wine);color:white;font:600 14px Arial;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 8px 22px #7b203d22}
-button.secondary{background:#f5cbd7;color:var(--wine);box-shadow:none}
-section{background:#fffaf9e8;border:1px solid #f4cbd6;border-radius:25px;padding:26px 22px;margin:22px 0;box-shadow:0 15px 40px #7b203d0d}
-.center{text-align:center}.hidden{display:none}.letter{background:#fff6f1;border:1px dashed #d89aaa;padding:22px;border-radius:16px;white-space:pre-line}
-.stamp{font-size:28px;margin-bottom:10px}.musicrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0;padding:14px;background:#fff0f4;border-radius:16px}
-.musicrow .disc{font-size:30px}.musicrow div{flex:1;min-width:170px}.small{font:12px Arial;color:#95677a;line-height:1.5}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
-.polaroid{background:white;padding:9px 9px 18px;box-shadow:0 7px 18px #5c1c3420;transform:rotate(-1.5deg);border-radius:4px}
-.polaroid:nth-child(even){transform:rotate(1.7deg);margin-top:18px}
-.polaroid img{width:100%;height:205px;object-fit:cover;display:block;background:#f4dce3}
-.polaroid span{display:block;text-align:center;font:13px Georgia;color:#7b4056;padding-top:10px}
-.coupons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.coupon{background:#fff0f4;border:1px dashed #d58ba0;border-radius:16px;padding:16px 12px;text-align:center;min-height:125px;color:var(--wine);cursor:pointer}
-.coupon b{display:block;font-size:16px;margin:7px 0}.coupon small{font:11px Arial;color:#95677a}
-.coupon.revealed{background:#fce0e8}
-.voicebox{background:#fff0f4;padding:16px;border-radius:16px}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at 18% 8%,#fff 0,#fff1f5 38%,#f4cbd8 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:22px 22px}
+.snow{position:fixed;top:-12px;color:white;z-index:5;pointer-events:none;animation:fall linear forwards;text-shadow:0 1px 5px #d88}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.15}}
+.app{height:100dvh;width:100%;display:flex;align-items:center;justify-content:center;padding:16px;position:relative;z-index:1}
+.screen{display:none;width:min(680px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#fffaf9ed;border:1px solid #f2c8d5;border-radius:26px;padding:clamp(20px,4vw,34px);box-shadow:0 18px 60px #7b203d18;text-align:center;animation:appear .45s ease}
+.screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a54b66}
+h1{font-size:clamp(44px,10vw,76px);line-height:.98;margin:14px 0;color:var(--wine);font-weight:normal}
+h2{font-size:clamp(27px,6vw,38px);font-weight:normal;color:var(--wine);margin:10px 0}
+p{font-size:16px;line-height:1.65}
+.sub{font:14px Arial,sans-serif;color:#86566a;line-height:1.65;max-width:480px}
+.heart{font-size:30px;margin:8px}
+button{border:0;border-radius:999px;padding:13px 22px;background:var(--wine);color:white;font:600 14px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 22px #7b203d22}
+button.alt{background:#f5d4de;color:var(--wine);box-shadow:none}
+.nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.progress{font:11px Arial,sans-serif;letter-spacing:.12em;color:#a06b7e;margin-top:18px}
+.letter{background:#fff4f2;border:1px dashed #d89aaa;padding:18px 20px;border-radius:17px;text-align:left;line-height:1.65;font-size:15px;width:100%;max-height:48dvh;overflow:auto}
+.player{width:100%;background:#fff0f4;border:1px solid #f2c8d5;border-radius:18px;padding:15px;margin:12px 0}
+.player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#21131a}
+.player .track{font-weight:bold;color:var(--wine);margin-bottom:8px}
+.note{font:12px Arial,sans-serif;color:#95677a;line-height:1.5;margin:8px 0 0}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin-top:12px}
+.polaroid{background:white;padding:8px 8px 14px;box-shadow:0 7px 18px #5c1c3420;transform:rotate(-1.5deg)}
+.polaroid:nth-child(even){transform:rotate(1.5deg);margin-top:12px}
+.polaroid img{width:100%;height:clamp(115px,22vh,190px);object-fit:cover;display:block;background:#f4dce3}
+.polaroid span{display:block;font:12px Georgia,serif;color:#7b4056;padding-top:8px}
+.voice{width:100%;padding:18px;background:#fff0f4;border-radius:17px}
 audio{width:100%;margin-top:10px}
-.end{background:linear-gradient(145deg,#7b203d,#b84a6b);color:#fff7f7;text-align:center}
-.end h2{color:white}.end p{color:#ffe9ef}
-footer{text-align:center;font:12px Arial;color:#a06b7e;padding:25px}
-.snow{position:fixed;top:-10px;color:#fff;z-index:3;pointer-events:none;animation:fall linear forwards;text-shadow:0 1px 5px #d88}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
-@media(max-width:520px){main{padding:12px 12px 50px}.gallery{gap:9px}.polaroid img{height:155px}section{padding:22px 17px}.hero{min-height:82vh}}
-</style></head>
+.coupons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-top:12px}
+.coupon{background:#fff0f4;border:1px dashed #d58ba0;border-radius:15px;padding:13px 10px;min-height:105px;color:var(--wine);cursor:pointer;font-family:Georgia,serif}
+.coupon b{display:block;font-size:15px;margin:6px 0}
+.coupon small{font:11px Arial,sans-serif;color:#95677a}
+.coupon.revealed{background:#fce0e8}
+.final{background:linear-gradient(145deg,#7b203d,#b84a6b);border-color:#b85a77;color:#fff7f7}
+.final h2,.final p{color:#fff7f7}
+.final .eyebrow{color:#ffd9e3}
+@media(max-height:700px){.screen{padding:16px;max-height:calc(100dvh - 20px)}.letter{max-height:40dvh}.polaroid img{height:110px}}
+@media(max-width:420px){.app{padding:10px}.screen{max-height:calc(100dvh - 20px);padding:18px}.gallery{gap:8px}.polaroid img{height:115px}.letter{font-size:14px}.coupons{gap:8px}}
+</style>
+</head>
 <body>
-<main>
-<header class="hero">
-<div class="eyebrow">a little christmas surprise · made for you</div>
-<div class="stamp">🎄 ✨ ☀️ ✨ 🎄</div>
-<h1>Hey,<br>Sunshine.</h1>
-<p class="sub">I made a tiny corner of the internet just for you. No big occasion needed to remind you that you make someone smile.</p>
-<button onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">Open your Christmas surprise ♥</button>
-<p class="small" style="margin-top:22px">Best enjoyed with a little time to yourself and the sound on.</p>
-</header>
-
-<section id="letter">
-<div class="center"><div class="stamp">💌</div><div class="eyebrow">chapter one</div><h2>A note for you</h2></div>
-<div class="letter">Merry Christmas, sunshine. ❤️🎄</p><p>I wish I could be beside you today, hold your hands, look into your eyes and tell you how much you mean to me.But even though distance keeps us apart, there&#x27;s one thing it can never change: how close you are to my heart.<br>I hope today brings you the same happiness, warmth and comfort that you bring into my life.<br>Please remember that you are loved, you are precious, and you deserve all the beautiful things this world has to offer.  Never ever lose your BEBO swag</p><p>If I could ask Santa for just one thing, it wouldn&#x27;t be a gift. It would be one Christmas morning waking up beside you.</p><p>Until that day comes, here&#x27;s a little piece of my heart.</p><p>love you Sunshine ❤️</div>
+<div class="app">
+<section class="screen active" id="s1">
+  <div class="eyebrow">a little christmas surprise · made for you</div>
+  <div class="heart">🎄 ✨ ☀️ ✨ 🎄</div>
+  <h1>Hey,<br>Sunshine.</h1>
+  <p class="sub">I made a little something just for you. Take your time, and tap through one surprise at a time. ❤️</p>
+  <div class="nav"><button onclick="go(2)">Open your Christmas surprise ♥</button></div>
+  <div class="progress">01 / 07 · WELCOME</div>
 </section>
 
-<section>
-<div class="center"><div class="eyebrow">chapter two</div><h2>A song I picked for you</h2><p class="sub">Press play when you're ready. I wanted this one to be part of your little surprise.</p></div>
-<div class="musicrow"><div class="disc">🎧</div><div><b>Mrignaini — Karun</b><div class="small">Your dedicated song</div></div><a class="btn" href="https://youtu.be/Ald44cGPou4?si=gKkPEb1t9EWu5jed" target="_blank" rel="noopener">Play song ↗</a></div>
-<div class="musicrow"><div class="disc">❄️</div><div><b>Snowman — Sia</b><div class="small">A little Christmas magic</div></div><a class="btn" href="https://www.youtube.com/results?search_query=Snowman+Sia+official" target="_blank" rel="noopener">Play Christmas song ↗</a></div>
-<p class="small">Songs open on YouTube so you can play them with the controls and account you normally use.</p>
+<section class="screen" id="s2">
+  <div class="eyebrow">a note from me to you</div><div class="heart">💌</div><h2>Merry Christmas, Sunshine</h2>
+  <div class="letter">Merry Christmas, sunshine. ❤️🎄<br><br>I wish I could be beside you today, hold your hands, look into your eyes and tell you how much you mean to me.But even though distance keeps us apart, there&#x27;s one thing it can never change: how close you are to my heart.<br>I hope today brings you the same happiness, warmth and comfort that you bring into my life.<br>Please remember that you are loved, you are precious, and you deserve all the beautiful things this world has to offer.  Never ever lose your BEBO swag<br><br>If I could ask Santa for just one thing, it wouldn&#x27;t be a gift. It would be one Christmas morning waking up beside you.<br><br>Until that day comes, here&#x27;s a little piece of my heart.<br><br>love you Sunshine ❤️</div>
+  <div class="nav"><button onclick="go(3)">Next surprise →</button></div>
+  <div class="progress">02 / 07 · YOUR LETTER</div>
 </section>
 
-<section>
-<div class="center"><div class="eyebrow">chapter three</div><h2>Our little moments</h2><p class="sub">Five saved frames from our calls. A few pixels, a few memories, and a lot of reasons to smile.</p></div>
-<div class="gallery">
-<div class="polaroid"><img src="assets/memory-1.jpg" alt="A saved video call memory"><span>a little moment ✨</span></div>
-<div class="polaroid"><img src="assets/memory-2.jpg" alt="A saved portrait memory"><span>your lovely eyes ☀️</span></div>
-<div class="polaroid"><img src="assets/memory-3.jpg" alt="A saved video call memory"><span>one for the memory box</span></div>
-<div class="polaroid"><img src="assets/memory-4.jpg" alt="A saved video call memory"><span>just being you 💗</span></div>
-<div class="polaroid"><img src="assets/memory-5.jpg" alt="A saved smiling memory"><span>that smile. always. ♥</span></div>
-</div></section>
-
-<section>
-<div class="center"><div class="eyebrow">chapter four</div><h2>A little message, in my voice</h2><p class="sub">I wanted you to hear this from me, not just read it on a screen.</p></div>
-<div class="voicebox"><b>🎙️ A voice note for Sunshine</b><audio controls preload="metadata"><source src="assets/sunshine-voice.m4a" type="audio/mp4">Your browser does not support this audio file.</audio><p class="small">Tap play whenever you feel like hearing it.</p></div>
+<section class="screen" id="s3">
+  <div class="eyebrow">a song I picked for you</div><div class="heart">🎧</div><h2>Just press play</h2>
+  <p class="sub">I wanted you to hear this one as part of your surprise. The music plays right here — no need to leave this page.</p>
+  <div class="player">
+    <div class="track">Mrignaini — Karun</div>
+    <iframe src="https://www.youtube-nocookie.com/embed/Ald44cGPou4?start=0&end=35&rel=0" title="Mrignaini by Karun" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="note">A short 35-second preview. Press play above.</div>
+  </div>
+  <div class="nav"><button onclick="go(4)">I've listened, next →</button></div>
+  <div class="progress">03 / 07 · YOUR SONG</div>
 </section>
 
-<section>
-<div class="center"><div class="eyebrow">chapter five</div><h2>Little love coupons</h2><p class="sub">Tap a coupon to reveal it. Redeem any time — no expiry, no complicated terms. Just a promise to make time for you.</p></div>
-<div class="coupons">
-<div class="coupon" onclick="reveal(this,'One long virtual hug — no rushing the goodbye. 🫂')">🎟️<b>Virtual hug</b><small>tap to open</small></div>
-<div class="coupon" onclick="reveal(this,'A proper movie date, with snacks and commentary. 🍿')">🎬<b>Movie night</b><small>tap to open</small></div>
-<div class="coupon" onclick="reveal(this,'A midnight conversation where we forget to check the time. 🌙')">🌙<b>Midnight talk</b><small>tap to open</small></div>
-<div class="coupon" onclick="reveal(this,'A letter written just for you, whenever you need one. 💌')">💌<b>One love letter</b><small>tap to open</small></div>
-<div class="coupon" onclick="reveal(this,'A no-judgement listening session. You talk; I am here. ☁️')">☁️<b>Comfort call</b><small>tap to open</small></div>
-<div class="coupon" onclick="reveal(this,'Unlimited reminders that your smile is wonderful. ☀️')">☀️<b>Smile reminder</b><small>tap to open</small></div>
-</div></section>
-
-<section class="center">
-<div class="eyebrow">one hidden little thing</div><h2>Open this when you miss me</h2>
-<button class="secondary" onclick="document.getElementById('hidden-note').classList.toggle('hidden')">Unseal the letter 💗</button>
-<div id="hidden-note" class="letter hidden" style="margin-top:16px">If you opened this, here's your reminder that you don't have to be cheerful every second. Have your quiet moments, take care of yourself, and remember that someone out here is wishing you well. Sending the warmest virtual hug. ❤️</div>
+<section class="screen" id="s4">
+  <div class="eyebrow">our little moments</div><div class="heart">📸</div><h2>Five saved memories</h2>
+  <p class="sub">A few little frames from our calls. I hope these make you smile.</p>
+  <div class="gallery">
+    <div class="polaroid"><img src="assets/memory-1.jpg" alt="A saved video call memory"><span>a little moment ✨</span></div>
+    <div class="polaroid"><img src="assets/memory-2.jpg" alt="A saved portrait memory"><span>your lovely eyes ☀️</span></div>
+    <div class="polaroid"><img src="assets/memory-3.jpg" alt="A saved video call memory"><span>one for the memory box</span></div>
+    <div class="polaroid"><img src="assets/memory-4.jpg" alt="A saved video call memory"><span>just being you 💗</span></div>
+    <div class="polaroid"><img src="assets/memory-5.jpg" alt="A saved smiling memory"><span>that smile. always. ♥</span></div>
+  </div>
+  <div class="nav"><button onclick="go(5)">Next surprise →</button></div>
+  <div class="progress">04 / 07 · OUR MEMORIES</div>
 </section>
 
-<section class="end">
-<div class="stamp">☀️ ❤️ 🎄</div><div class="eyebrow" style="color:#ffd9e3">the last page</div><h2>One last thing, Sunshine…</h2>
-<p>I cannot give you the Christmas we deserve today, but I promise that someday we&#x27;ll decorate our own Christmas tree, argue about which movie to watch, steal each other&#x27;s food and fall asleep next to each other. And when that Christmas comes, I&#x27;ll make sure you remember every Christmas we spent missing each other. I don&#x27;t know where this little story will take us, but I&#x27;m genuinely happy that it started with you. Keep smiling, Sunshine. ❤️</p>
-<p><b>Keep smiling, Sunshine. You make the world feel a little warmer. ❤️</b></p>
-<div style="font-size:34px;margin:18px">Merry Christmas ✨</div>
+<section class="screen" id="s5">
+  <div class="eyebrow">a little something in my voice</div><div class="heart">🎙️</div><h2>From me, to you</h2>
+  <p class="sub">I wanted you to hear this from me, not just read it on a screen.</p>
+  <div class="voice"><b>🎧 A voice note for Sunshine</b><audio controls preload="metadata"><source src="assets/sunshine-voice.m4a" type="audio/mp4">Your browser does not support this audio file.</audio><p class="note">Tap play whenever you're ready.</p></div>
+  <div class="nav"><button onclick="go(6)">Next surprise →</button></div>
+  <div class="progress">05 / 07 · MY VOICE</div>
 </section>
-<footer>Made with care, especially for Sunshine · Project SUNSHINE</footer>
-</main>
+
+<section class="screen" id="s6">
+  <div class="eyebrow">little promises, redeem anytime</div><div class="heart">🎟️</div><h2>Your love coupons</h2>
+  <p class="sub">Tap each coupon to reveal it. No expiry, no complicated terms — just time and care.</p>
+  <div class="coupons">
+    <button class="coupon" onclick="reveal(this,'One long virtual hug — no rushing the goodbye. 🫂')">🫂<b>Virtual hug</b><small>tap to open</small></button>
+    <button class="coupon" onclick="reveal(this,'A proper movie date, with snacks and commentary. 🍿')">🎬<b>Movie night</b><small>tap to open</small></button>
+    <button class="coupon" onclick="reveal(this,'A midnight conversation where we forget to check the time. 🌙')">🌙<b>Midnight talk</b><small>tap to open</small></button>
+    <button class="coupon" onclick="reveal(this,'A letter written just for you, whenever you need one. 💌')">💌<b>One love letter</b><small>tap to open</small></button>
+    <button class="coupon" onclick="reveal(this,'A no-judgement listening session. You talk; I am here. ☁️')">☁️<b>Comfort call</b><small>tap to open</small></button>
+    <button class="coupon" onclick="reveal(this,'Unlimited reminders that your smile is wonderful. ☀️')">☀️<b>Smile reminder</b><small>tap to open</small></button>
+  </div>
+  <div class="nav"><button onclick="go(7)">One last thing →</button></div>
+  <div class="progress">06 / 07 · LITTLE COUPONS</div>
+</section>
+
+<section class="screen final" id="s7">
+  <div class="eyebrow">the last page</div><div class="heart">☀️ ❤️ 🎄</div><h2>One last thing, Sunshine…</h2>
+  <p>I cannot give you the Christmas we deserve today, but I promise that someday we&#x27;ll decorate our own Christmas tree, argue about which movie to watch, steal each other&#x27;s food and fall asleep next to each other. And when that Christmas comes, I&#x27;ll make sure you remember every Christmas we spent missing each other. I don&#x27;t know where this little story will take us, but I&#x27;m genuinely happy that it started with you. Keep smiling, Sunshine. ❤️</p>
+  <div class="player" style="background:#fff0f4;color:#512337">
+    <div class="track">❄️ Snowman — Sia</div>
+    <iframe src="https://www.youtube-nocookie.com/embed/gset79KMmt0?start=0&end=35&rel=0" title="Snowman by Sia" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="note">A short 35-second Christmas clip. Press play above.</div>
+  </div>
+  <div class="heart">Merry Christmas, Sunshine. ❤️</div>
+  <div class="nav"><button class="alt" onclick="go(1)">Replay our little world ↺</button></div>
+  <div class="progress" style="color:#ffe1e9">07 / 07 · ALWAYS KEEP SMILING</div>
+</section>
+</div>
 <script>
-function reveal(el,msg){el.classList.add('revealed');el.innerHTML='💗<b>'+msg+'</b><small>coupon unlocked</small>'}
-function snow(){const s=document.createElement('div');s.className='snow';s.textContent=['❄','✦','❅'][Math.floor(Math.random()*3)];s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*15)+'px';s.style.animationDuration=(5+Math.random()*6)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),11500)}
-setInterval(snow,650);
-</script></body></html>
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  // Stop videos when leaving their screen so audio never overlaps.
+  document.querySelectorAll('iframe').forEach(f=>{const src=f.src;f.src=src;});
+  window.scrollTo(0,0);
+}
+function reveal(el,msg){el.classList.add('revealed');el.innerHTML='💗<b>'+msg+'</b><small>coupon unlocked</small>';}
+function snow(){const s=document.createElement('div');s.className='snow';s.textContent=['❄','✦','❅'][Math.floor(Math.random()*3)];s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*15)+'px';s.style.animationDuration=(5+Math.random()*6)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),11500);}
+setInterval(snow,700);
+</script>
+</body></html>
